@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Entity Extractor | AI-Powered NLP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-tag">AI Powered</div>
+            <h1>News Entity <span class="gradient-text">Extractor</span></h1>
+            <p class="subtitle">Harness the power of spaCy to identify People, Places, and Organizations in seconds.</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="input-box">
+                    <textarea id="newsContent" placeholder="Paste your news article here..."></textarea>
+                    <div class="controls">
+                        <button id="extractBtn" class="btn btn-primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></button>
+                            Extract Entities
+                        </button>
+                        <button id="sampleBtn" class="btn btn-secondary">Load Example News</button>
+                    </div>
+                </div>
+
+                <div class="file-upload-box">
+                    <div class="file-upload glass-panel">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--primary); margin-bottom: 1rem;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <h3>Drop article file here</h3>
+                        <p style="color: var(--text-dim); margin-top: 0.5rem;">Or click to browse (.txt)</p>
+                        <input type="file" id="fileInput" accept=".txt">
+                    </div>
+                </div>
+            </section>
+
+            <section class="features-grid">
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon">🔍</div>
+                    <h4>Deep Analysis</h4>
+                    <p>Advanced NLP models process text with clinical precision.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon">📊</div>
+                    <h4>Visualization</h4>
+                    <p>Real-time entity frequency charts for immediate insights.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon">⚡</div>
+                    <h4>Ultra Fast</h4>
+                    <p>Get results in milliseconds, even for long articles.</p>
+                </div>
+            </section>
+
+            <div id="loader" class="loader"></div>
+
+            <section id="results" class="results-section">
+                <div class="processed-text-card glass-panel card-3d">
+                    <div class="card-3d-inner">
+                        <h2 style="margin-bottom: 1.5rem;">Highlighted Article</h2>
+                        <div id="highlightedContent" style="color: var(--text);"></div>
+                    </div>
+                </div>
+
+                <div class="stats-cards">
+                    <div class="glass-panel">
+                        <h3 style="margin-bottom: 1rem;">Entity frequency</h3>
+                        <div class="chart-container">
+                            <canvas id="entityChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel" style="overflow-x: auto;">
+                        <h3 style="margin-bottom: 1rem;">Detected Entities</h3>
+                        <table class="entity-stats-table">
+                            <thead>
+                                <tr>
+                                    <th>Entity</th>
+                                    <th>Type</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tbody id="entityTableBody">
+                                <!-- Will be populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extraction Results | News Entity Extractor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Extraction Results</h1>
+            <a href="/" class="btn btn-secondary" style="display: inline-flex; width: auto; margin-top: 1rem;">← Back to Analyzer</a>
+        </header>
+
+        <main>
+            <div class="results-section" style="display: grid;">
+                <div class="processed-text-card glass-panel card-3d">
+                    <div class="card-3d-inner">
+                        <h2 style="margin-bottom: 1.5rem;">Highlighted Article</h2>
+                        <div id="highlightedContent" style="color: var(--text);">
+                            {{ results.highlighted_html | safe }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-cards">
+                    <div class="glass-panel" style="overflow-x: auto;">
+                        <h3 style="margin-bottom: 1rem;">Detected Entities</h3>
+                        <table class="entity-stats-table">
+                            <thead>
+                                <tr>
+                                    <th>Entity</th>
+                                    <th>Type</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in results.entity_freq %}
+                                <tr>
+                                    <td>{{ item.text }}</td>
+                                    <td><span class="entity-highlight" style="background: rgba(255,255,255,0.1);">{{ item.label }}</span></td>
+                                    <td>{{ item.count }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
